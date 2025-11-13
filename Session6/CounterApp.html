@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id = "app">
+        <h2>VUE Counter</h2>
+        <p>Count: {{count}}</p>
+        <button @click="increment">Increment</button>
+        <button @click="decrement">Decrement</button>
+        <button @click="count=0">Reset</button>
+    </div>
+    
+<!-- vue Cdn -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+    const app = Vue.createApp({
+        data(){
+            return{
+                count:0
+            }
+        },methods:{
+            increment(){
+                this.count++;
+            },
+            decrement(){
+                this.count--;
+            }
+        }
+    })
+    app.mount("#app");
+</script>
+</body>
+</html>

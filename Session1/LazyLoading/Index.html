@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>*******LAZY LOADING EXAMPLE******</h1>
+
+    <button id = "loadbtn">Load Math Module</button>
+    <p>Module Loaded</p>
+    <p id = "result"></p>
+
+    <script>
+        let btn = document.getElementById('loadbtn');
+        btn.addEventListener('click',()=>{
+            import('./mathmodule.js').then(
+                (res)=>{
+                    console.log("Module loaded");
+                    let result = res.calculateSQuare(5);
+                     document.getElementById('result').innerHTML = result;
+                }
+            )
+        }).catch((err)=>{
+            console.log("Error loading the module",err);
+        });
+       
+    </script>
+</body>
+</html>

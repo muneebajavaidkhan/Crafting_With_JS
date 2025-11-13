@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id = "app">
+        <h2>{{message}}</h2> 
+        <button @click="ChangeMessage">Change Message</button>
+
+    </div>
+
+
+<!-- vue Cdn -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+    const app = Vue.createApp({
+        data(){
+            return{
+                message:"Hello from Vue JS"
+            }
+        },
+        methods:{
+            ChangeMessage(){
+                this.message = "Message Changed locally"
+            }
+        }
+    });
+    app.mount("#app");
+</script>
+</body>
+</html>
